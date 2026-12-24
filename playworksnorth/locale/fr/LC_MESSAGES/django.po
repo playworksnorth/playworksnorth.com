@@ -174,3 +174,11 @@ msgstr "La vérification anti-robot a échoué. Veuillez réessayer."
 #: core/views.py:107
 msgid "Please fill in every field and try again."
 msgstr "Veuillez remplir tous les champs et réessayer."
+
+#: core/views.py
+msgid "Garmin watch games"
+msgstr "Jeux pour montres Garmin"
+
+#: core/views.py
+msgid "Three small games for your wrist: a goat on a cliff, a medieval trading house run by your steps, and a ski resort that grows with your sleep and workouts."
+msgstr "Trois petits jeux au poignet : une chèvre sur une falaise, une maison de commerce médiévale menée par vos pas, et une station de ski qui grandit avec votre sommeil et vos entraînements."

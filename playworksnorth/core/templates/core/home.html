@@ -27,7 +27,7 @@
           <p>{{ p.blurb }}</p>
           {% if p.stores %}
           <div class="stores">
-            <span class="stores-label">{% translate 'Available on' %}</span>
+            {% if not p.stores_are_games %}<span class="stores-label">{% translate 'Available on' %}</span>{% endif %}
             {% for s in p.stores %}<a class="store" href="{{ s.url }}" rel="noopener">{{ s.label }}</a>{% endfor %}
           </div>
           {% endif %}

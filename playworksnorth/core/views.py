@@ -28,6 +28,22 @@ PROJECTS = [
         'image': 'core/projects/ednoka.jpg',
     },
     {
+        'name': _('Garmin watch games'),
+        'kind': _('Game'),
+        'status': _('Released'),
+        'blurb': _('Three small games for your wrist: a goat on a cliff, a medieval trading house run by your steps, and a ski resort that grows with your sleep and workouts.'),
+        'url': 'https://apps.garmin.com/developer/78c67dc6-f869-4fe9-a52e-b2071c6e9dde/apps',
+        'link_label': 'Connect IQ',
+        # The buttons name games, not stores: no 'Available on' label.
+        'stores_are_games': True,
+        'stores': [
+            {'label': 'Goat Day', 'url': 'https://apps.garmin.com/apps/ac1033bc-7176-4138-ab84-ddcd52a87c1d'},
+            {'label': 'Countinghouse', 'url': 'https://apps.garmin.com/apps/dfafc322-d928-4f1c-8692-86a8caf0352e'},
+            {'label': 'First Chair', 'url': 'https://apps.garmin.com/apps/121d81ae-4b60-4035-a7a2-648d742698bf'},
+        ],
+        'image': 'core/projects/garmin.png',
+    },
+    {
         'name': 'Zenith Caller',
         'kind': _('App'),
         'status': _('In development'),

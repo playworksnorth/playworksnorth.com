@@ -82,3 +82,19 @@ class EdNoKaCardTests(TestCase):
 
     def test_stores_label_is_translated(self):
         self.assertContains(self.client.get('/fr/'), 'Disponible sur')
+
+
+class GarminCardTests(TestCase):
+    """One card for the three watch games, right after EdNoKa."""
+
+    def test_card_follows_ednoka_and_links_each_game(self):
+        for path, title in (('/', 'Garmin watch games'), ('/fr/', 'Jeux pour montres Garmin')):
+            html = self.client.get(path).content.decode()
+            self.assertLess(html.index('>EdNoKa</a>'), html.index(title))
+            self.assertLess(html.index(title), html.index('>Zenith Caller</a>'))
+            for app in ('ac1033bc-7176-4138-ab84-ddcd52a87c1d', 'dfafc322-d928-4f1c-8692-86a8caf0352e',
+                        '121d81ae-4b60-4035-a7a2-648d742698bf'):
+                self.assertIn(f'href="https://apps.garmin.com/apps/{app}"', html)
+
+    def test_available_on_label_is_only_on_ednoka(self):
+        self.assertContains(self.client.get('/'), 'Available on', count=1)
