@@ -8,7 +8,7 @@ Captured 2026-09-07 from the live box. The same server hosts edouardmurat.com an
 - Gunicorn systemd unit `/etc/systemd/system/edouardmurat.service`: User=root, Group=www-data, WorkingDirectory=`/root/edouardmurat.com/edouardmurat`, 3 workers, bind `unix:/run/edouardmurat.sock`, app `edouardmurat.wsgi:application`.
 - nginx vhost in `/etc/nginx/sites-enabled/`: `location /static/` aliases the app's static dir, `location /` proxies to the socket with `include proxy_params`. Certbot manages the 443 block and the 80 redirect.
 - Deploy key: the ed25519 pair on the server whose public half is in authorized_keys as `github-actions-deploy`. Its private half is the `SSH_PRIVATE_KEY` GitHub Actions secret. Never stored in this repo.
-- Deploy workflow: on push to main, SSH in, `git pull`, `pip install -r requirements.txt`, `collectstatic`, `systemctl restart <service>`.
+- Deploy workflow: on push to main, SSH in, `git pull`, `pip install -r requirements.txt`, `collectstatic`, then a gunicorn reload (HUP to the main process) so the site stays up, and a check that the live page answers. A full `systemctl restart <service>` is still needed by hand after a change to `.env`, the service unit or the gunicorn version; it can return 502 for up to 30 s.
 
 ## Target for playworksnorth.com
 

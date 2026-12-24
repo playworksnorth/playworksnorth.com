@@ -23,5 +23,12 @@ jobs:
             venv/bin/pip install -r requirements.txt -q &&
             venv/bin/python playworksnorth/manage.py compilemessages -l fr &&
             venv/bin/python playworksnorth/manage.py collectstatic --no-input &&
-            systemctl restart playworksnorth.service
+            if systemctl is-active --quiet playworksnorth.service; then
+              systemctl kill --kill-who=main --signal=HUP playworksnorth.service
+            else
+              systemctl restart playworksnorth.service
+            fi &&
+            sleep 5 &&
+            systemctl is-active playworksnorth.service &&
+            curl -fsS -o /dev/null --retry 5 --retry-delay 2 --retry-all-errors https://playworksnorth.com/
           '
