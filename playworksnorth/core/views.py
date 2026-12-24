@@ -17,9 +17,14 @@ PROJECTS = [
         'name': 'EdNoKa',
         'kind': _('Game'),
         'status': _('Released'),
-        'blurb': _('A word-building puzzle game where you carve new words out of old ones.'),
-        'url': 'https://store.steampowered.com/app/3256100/',
-        'link_label': 'Steam',
+        'blurb': _('Five mini-games where correct answers power the play. 36 quizzes for ages 8 to 11.'),
+        'url': 'https://ednoka.com',
+        'link_label': _('Site'),
+        # Main release first: the template styles the first store as primary.
+        'stores': [
+            {'label': 'Google Play', 'url': 'https://play.google.com/store/apps/details?id=com.edouardmurat.games.ednoka'},
+            {'label': 'Steam', 'url': 'https://store.steampowered.com/app/3256100/'},
+        ],
         'image': 'core/projects/ednoka.jpg',
     },
     {

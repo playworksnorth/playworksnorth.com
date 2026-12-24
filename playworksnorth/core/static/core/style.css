@@ -38,22 +38,35 @@ h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .08em; color:
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: .9rem;
   display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: inherit;
-  width: 100%; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  width: 100%; position: relative; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
-a.card:hover, a.card:focus-visible {
+.card.is-link:hover, .card.is-link:focus-within {
   transform: translateY(-.25rem);
   box-shadow: 0 .75rem 1.75rem rgba(0, 0, 0, .12);
   border-color: var(--accent);
 }
-a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The title link covers the whole card; store links sit above it. */
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: .9rem; }
+.card h3 a:focus-visible { outline: none; }
+.card h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
 .card-image { aspect-ratio: 2 / 1; background: var(--line); overflow: hidden; }
 .card-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
-a.card:hover .card-image img { transform: scale(1.04); }
+.card.is-link:hover .card-image img { transform: scale(1.04); }
 .card-body { padding: 1.1rem 1.25rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
 .card h3 { margin: .25rem 0 .5rem; font-size: 1.35rem; }
 .card p { margin: 0 0 1rem; }
 .card .meta { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 0; }
 .card .status { margin-left: .5rem; }
+.stores { position: relative; z-index: 1; align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+.stores-label { font-size: .85rem; color: var(--muted); }
+.store {
+  border: 1px solid var(--accent); border-radius: .5rem; padding: .3rem .75rem;
+  color: var(--accent-text); text-decoration: none; font-size: .9rem; font-weight: 600;
+}
+.stores-label + .store { background: var(--accent-text); border-color: var(--accent-text); color: var(--on-accent); }
+.store:hover { text-decoration: underline; }
+.store:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .card-link { margin-top: auto; align-self: flex-start; color: var(--accent-text); font-weight: 600; }
 .card.is-static { cursor: default; opacity: .55; filter: grayscale(.4); }
 .card.is-static:hover { transform: none; box-shadow: none; border-color: var(--line); }

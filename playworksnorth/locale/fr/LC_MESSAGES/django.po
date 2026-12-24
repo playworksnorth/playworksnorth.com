@@ -99,8 +99,12 @@ msgid "Released"
 msgstr "Sorti"
 
 #: core/views.py:20
-msgid "A word-building puzzle game where you carve new words out of old ones."
-msgstr "Un jeu de réflexion où l'on taille de nouveaux mots dans les anciens."
+msgid "Five mini-games where correct answers power the play. 36 quizzes for ages 8 to 11."
+msgstr "Cinq mini-jeux où les bonnes réponses font avancer la partie. 36 quiz pour les 8 à 11 ans."
+
+#: core/templates/core/home.html
+msgid "Available on"
+msgstr "Disponible sur"
 
 #: core/views.py:27
 msgid "App"

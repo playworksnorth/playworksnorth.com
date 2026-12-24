@@ -60,3 +60,25 @@ class SocialLinkTests(TestCase):
         r = self.client.get('/')
         self.assertContains(r, 'https://bsky.app/profile/playworksnorth.com"')
         self.assertNotContains(r, 'playworksnorth.bsky.social')
+
+
+class EdNoKaCardTests(TestCase):
+    """The card opens ednoka.com and names both releases, Google Play first
+    because it is the main one."""
+
+    PLAY = 'https://play.google.com/store/apps/details?id=com.edouardmurat.games.ednoka'
+    STEAM = 'https://store.steampowered.com/app/3256100/'
+
+    def test_card_links_to_the_website(self):
+        for path in ('/', '/fr/'):
+            self.assertContains(self.client.get(path), '<a href="https://ednoka.com" rel="noopener">EdNoKa</a>')
+
+    def test_both_stores_are_linked_with_google_play_first(self):
+        for path in ('/', '/fr/'):
+            html = self.client.get(path).content.decode()
+            self.assertIn(f'href="{self.PLAY}"', html)
+            self.assertIn(f'href="{self.STEAM}"', html)
+            self.assertLess(html.index(self.PLAY), html.index(self.STEAM))
+
+    def test_stores_label_is_translated(self):
+        self.assertContains(self.client.get('/fr/'), 'Disponible sur')
