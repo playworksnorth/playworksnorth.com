@@ -15,6 +15,7 @@ logger = logging.getLogger(__name__)
 PROJECTS = [
     {
         'name': 'EdNoKa',
+        'featured': True,
         'kind': _('Game'),
         'status': _('Released'),
         'blurb': _('Five mini-games where correct answers power the play. 36 quizzes for ages 8 to 11.'),
@@ -26,6 +27,24 @@ PROJECTS = [
             {'label': 'Steam', 'url': 'https://store.steampowered.com/app/3256100/'},
         ],
         'image': 'core/projects/ednoka.jpg',
+    },
+    {
+        'name': 'GodotHire',
+        'kind': _('Job board'),
+        'status': _('Live'),
+        'blurb': _('A job board for the Godot game engine community, connecting studios with Godot developers.'),
+        'url': 'https://godothire.com',
+        'link_label': _('Site'),
+        'image': 'core/projects/godothire.svg',
+    },
+    {
+        'name': 'ThirdAngle',
+        'kind': _('Game assets'),
+        'status': _('Released'),
+        'blurb': _('Isometric pixel art for game makers: 28 room packs, plus full game kits for Godot and Unity.'),
+        'url': 'https://thirdangle.itch.io',
+        'link_label': 'itch.io',
+        'image': 'core/projects/thirdangle.png',
     },
     {
         'name': _('Garmin watch games'),
@@ -51,33 +70,6 @@ PROJECTS = [
         'url': 'https://zenithcaller.com',
         'link_label': _('Site'),
         'image': 'core/projects/zenith-caller.svg',
-    },
-    {
-        'name': 'ThirdAngle',
-        'kind': _('Game assets'),
-        'status': _('Released'),
-        'blurb': _('Isometric pixel art for game makers: 28 room packs, plus full game kits for Godot and Unity.'),
-        'url': 'https://thirdangle.itch.io',
-        'link_label': 'itch.io',
-        'image': 'core/projects/thirdangle.png',
-    },
-    {
-        'name': 'GodotHire',
-        'kind': _('Job board'),
-        'status': _('Live'),
-        'blurb': _('A job board for the Godot game engine community, connecting studios with Godot developers.'),
-        'url': 'https://godothire.com',
-        'link_label': _('Site'),
-        'image': 'core/projects/godothire.svg',
-    },
-    {
-        'name': 'It Shall Pass',
-        'kind': _('Game'),
-        'status': _('In development'),
-        'blurb': _('A meditation game. You sit still in a neon city for about an hour, then press one key at just the right moment.'),
-        'url': '',
-        'link_label': '',
-        'image': 'core/projects/it-shall-pass.svg',
     },
 ]
 

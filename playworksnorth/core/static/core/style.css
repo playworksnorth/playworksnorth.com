@@ -54,6 +54,15 @@ h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .08em; color:
 .card-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
 .card.is-link:hover .card-image img { transform: scale(1.04); }
 .card-body { padding: 1.1rem 1.25rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+/* The featured project spans the grid, art beside text on wide screens. */
+@media (min-width: 40rem) { .cards > .featured { grid-column: 1 / -1; } }
+@media (min-width: 56rem) {
+  .featured .card { flex-direction: row; }
+  .featured .card-image { flex: 0 0 56%; aspect-ratio: 16 / 9; }
+  .featured .card-body { justify-content: center; padding: 1.5rem 1.75rem; }
+  .featured .card h3 { font-size: 2rem; }
+  .featured .card-link { margin-top: 0; }
+}
 .card h3 { margin: .25rem 0 .5rem; font-size: 1.35rem; }
 .card p { margin: 0 0 1rem; }
 .card .meta { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 0; }

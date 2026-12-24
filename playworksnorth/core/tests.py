@@ -98,3 +98,22 @@ class GarminCardTests(TestCase):
 
     def test_available_on_label_is_only_on_ednoka(self):
         self.assertContains(self.client.get('/'), 'Available on', count=1)
+
+
+class ProjectOrderTests(TestCase):
+    """Eddy's order (2026-12-24): EdNoKa is the focus, Zenith Caller is last,
+    It Shall Pass is off the site."""
+
+    def test_order(self):
+        from .views import PROJECTS
+        self.assertEqual([str(p['name']) for p in PROJECTS],
+                         ['EdNoKa', 'GodotHire', 'ThirdAngle', 'Garmin watch games', 'Zenith Caller'])
+
+    def test_only_ednoka_is_featured(self):
+        from .views import PROJECTS
+        self.assertEqual([p['name'] for p in PROJECTS if p.get('featured')], ['EdNoKa'])
+        self.assertContains(self.client.get('/'), '<li class="featured">', count=1)
+
+    def test_it_shall_pass_is_gone(self):
+        for path in ('/', '/fr/'):
+            self.assertNotContains(self.client.get(path), 'It Shall Pass')

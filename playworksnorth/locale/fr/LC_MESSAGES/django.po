@@ -148,12 +148,6 @@ msgstr ""
 "Un site d'offres d'emploi pour la communauté du moteur de jeu Godot, qui met "
 "en relation les studios et les développeurs Godot."
 
-#: core/views.py:56
-msgid ""
-"A meditation game. You sit still in a neon city for about an hour, then "
-"press one key at just the right moment."
-msgstr "Un jeu de méditation. Vous restez immobile dans une ville néon pendant environ une heure, puis vous appuyez sur une touche au bon moment."
-
 #: core/views.py:90
 #, python-format
 msgid "New message from %(name)s via playworksnorth.com"
