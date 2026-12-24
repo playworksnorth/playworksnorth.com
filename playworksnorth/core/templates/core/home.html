@@ -20,7 +20,7 @@
     {% for p in projects %}
     <li>
       <div class="card {% if p.url %}is-link{% else %}is-static{% endif %}">
-        <div class="card-image"><img src="{% static p.image %}" alt="" loading="lazy"></div>
+        <div class="card-image"><img src="{% static p.image %}?v=20261224" alt="" loading="lazy"></div>
         <div class="card-body">
           <p class="meta"><span class="kind">{{ p.kind }}</span> <span class="status">{{ p.status }}</span></p>
           <h3>{% if p.url %}<a href="{{ p.url }}" rel="noopener">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>

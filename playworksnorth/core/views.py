@@ -40,7 +40,7 @@ PROJECTS = [
         'name': 'ThirdAngle',
         'kind': _('Game assets'),
         'status': _('Released'),
-        'blurb': _('Isometric pixel art asset packs for game makers, starting with a classroom and a science lab.'),
+        'blurb': _('Isometric pixel art for game makers: 28 room packs, plus full game kits for Godot and Unity.'),
         'url': 'https://thirdangle.itch.io',
         'link_label': 'itch.io',
         'image': 'core/projects/thirdangle.png',

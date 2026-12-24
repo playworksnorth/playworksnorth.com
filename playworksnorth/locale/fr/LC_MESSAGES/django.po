@@ -129,12 +129,8 @@ msgid "Game assets"
 msgstr "Ressources de jeu"
 
 #: core/views.py:38
-msgid ""
-"Isometric pixel art asset packs for game makers, starting with a classroom "
-"and a science lab."
-msgstr ""
-"Des packs de ressources pixel art isométriques pour les créateurs de jeux, à "
-"commencer par une salle de classe et un laboratoire."
+msgid "Isometric pixel art for game makers: 28 room packs, plus full game kits for Godot and Unity."
+msgstr "Du pixel art isométrique pour les créateurs de jeux : 28 packs de pièces, et des kits de jeu complets pour Godot et Unity."
 
 #: core/views.py:45
 msgid "Job board"
